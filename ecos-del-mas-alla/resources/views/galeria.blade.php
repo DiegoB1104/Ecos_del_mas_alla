@@ -18,59 +18,23 @@
         </p>
     </div>
 
-    <!-- Galería de Imágenes -->
-    <div class="gallery-grid fade-in">
-        <!-- Imagen 1 -->
-        <div class="gallery-item">
-            <a href="{{ asset('images/gallery/gallery-1.jpg') }}" data-lightbox="galeria" data-title="Investigación en Sucre - Lugar embrujado">
-                <img src="{{ asset('images/gallery/gallery-1.jpg') }}" alt="Investigación en Sucre">
-            </a>
+    @if($galleryImages->isNotEmpty())
+        <div class="gallery-grid fade-in">
+            @foreach($galleryImages as $image)
+                <div class="gallery-item">
+                    <a href="{{ asset('storage/' . $image->image_path) }}" data-lightbox="galeria" data-title="{{ $image->title }}@if($image->caption) - {{ $image->caption }}@endif">
+                        <img src="{{ asset('storage/' . $image->image_path) }}" alt="{{ $image->title }}">
+                    </a>
+                </div>
+            @endforeach
         </div>
-
-        <!-- Imagen 2 -->
-        <div class="gallery-item">
-            <a href="{{ asset('images/gallery/gallery-2.jpg') }}" data-lightbox="galeria" data-title="Equipo de investigación durante expedición nocturna">
-                <img src="{{ asset('images/gallery/gallery-2.jpg') }}" alt="Equipo de investigación">
-            </a>
+    @else
+        <div class="section-container fade-in" style="margin-top: 3rem;">
+            <p class="section-text" style="font-size: 0.95rem;">
+                <em>Todavía no hay imágenes en la galería. En cuanto las subas desde el panel administrativo, aparecerán aquí automáticamente.</em>
+            </p>
         </div>
-
-        <!-- Imagen 3 -->
-        <div class="gallery-item">
-            <a href="{{ asset('images/gallery/gallery-3.jpg') }}" data-lightbox="galeria" data-title="Lugar histórico con actividad paranormal">
-                <img src="{{ asset('images/gallery/gallery-3.jpg') }}" alt="Lugar histórico">
-            </a>
-        </div>
-
-        <!-- Imagen 4 -->
-        <div class="gallery-item">
-            <a href="{{ asset('images/gallery/gallery-4.jpg') }}" data-lightbox="galeria" data-title="Momento capturado durante investigación">
-                <img src="{{ asset('images/gallery/gallery-4.jpg') }}" alt="Momento de investigación">
-            </a>
-        </div>
-
-        <!-- Imagen 5 -->
-        <div class="gallery-item">
-            <a href="{{ asset('images/gallery/gallery-5.jpg') }}" data-lightbox="galeria" data-title="Equipamiento utilizado en investigaciones">
-                <img src="{{ asset('images/gallery/gallery-5.jpg') }}" alt="Equipamiento">
-            </a>
-        </div>
-
-        <!-- Imagen 6 -->
-        <div class="gallery-item">
-            <a href="{{ asset('images/gallery/gallery-6.jpg') }}" data-lightbox="galeria" data-title="Lugar de interés paranormal en Colombia">
-                <img src="{{ asset('images/gallery/gallery-6.jpg') }}" alt="Lugar de interés">
-            </a>
-        </div>
-    </div>
-
-    <!-- Mensaje informativo -->
-    <div class="section-container fade-in" style="margin-top: 3rem;">
-        <p class="section-text" style="font-size: 0.95rem;">
-            <em>Nota: Las imágenes de ejemplo se mostrarán cuando los archivos estén disponibles en la carpeta 
-            <code>public/images/gallery/</code>. Por ahora, puedes agregar tus propias imágenes siguiendo el formato 
-            <code>gallery-1.jpg</code>, <code>gallery-2.jpg</code>, etc.</em>
-        </p>
-    </div>
+    @endif
 
     <!-- Botón para regresar -->
     <div class="text-center fade-in" style="margin: 3rem 0;">

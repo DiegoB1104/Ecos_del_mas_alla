@@ -11,7 +11,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'role' => \App\Http\Middleware\CheckRole::class,
+            'admin.only' => \App\Http\Middleware\AdminOnly::class,
+            'can.delete' => \App\Http\Middleware\CanDelete::class,
+            'admin.only.delete' => \App\Http\Middleware\AdminOnlyDelete::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

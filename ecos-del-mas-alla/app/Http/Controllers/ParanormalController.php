@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Chapter;
+use App\Models\GalleryImage;
 
 class ParanormalController extends Controller
 {
@@ -11,7 +12,10 @@ class ParanormalController extends Controller
      */
     public function index()
     {
-        return view('home');
+        $chapters = Chapter::latest()->get();
+        $featuredChapter = $chapters->first();
+
+        return view('home', compact('chapters', 'featuredChapter'));
     }
 
     /**
@@ -27,7 +31,9 @@ class ParanormalController extends Controller
      */
     public function galeria()
     {
-        return view('galeria');
+        $galleryImages = GalleryImage::latest()->get();
+
+        return view('galeria', compact('galleryImages'));
     }
 }
 

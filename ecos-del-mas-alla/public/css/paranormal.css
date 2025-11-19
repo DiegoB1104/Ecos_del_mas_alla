@@ -231,6 +231,387 @@ body::before {
     transform: translateY(0);
 }
 
+.btn-paranormal.btn-sm {
+    font-size: 0.9rem;
+    padding: 0.45rem 1.25rem;
+    border-width: 1.5px;
+    letter-spacing: 0.5px;
+}
+
+/* Auth */
+.auth-section {
+    position: relative;
+    min-height: calc(100vh - 200px);
+    padding: 4rem 0 6rem;
+    background: radial-gradient(circle at top, rgba(139, 0, 0, 0.35), transparent 55%);
+}
+
+.auth-card {
+    background: rgba(10, 10, 10, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    max-width: 460px;
+    margin: 0 auto;
+}
+
+.auth-card__header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.auth-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+    color: var(--color-accent-red-light);
+    margin-bottom: 0.5rem;
+}
+
+.auth-title {
+    font-size: 2.2rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-text-light);
+}
+
+.auth-subtitle {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+}
+
+.auth-field {
+    margin-bottom: 1.5rem;
+}
+
+.auth-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+}
+
+.auth-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-input-wrapper i {
+    color: var(--color-accent-red-light);
+    margin-right: 0.75rem;
+}
+
+.auth-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    flex: 1;
+    color: var(--color-text-light);
+    font-size: 1rem;
+}
+
+.auth-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.auth-input-wrapper:focus-within {
+    border-color: var(--color-accent-red);
+    box-shadow: 0 0 15px rgba(139, 0, 0, 0.35);
+}
+
+.auth-input-wrapper.has-error {
+    border-color: var(--color-accent-red);
+}
+
+.auth-error {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--color-accent-red-light);
+    font-size: 0.9rem;
+}
+
+.auth-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+.auth-remember {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+}
+
+.auth-remember input[type="checkbox"] {
+    accent-color: var(--color-accent-red);
+}
+
+.auth-link {
+    color: var(--color-accent-red-light);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.auth-link:hover {
+    color: var(--color-accent-red);
+}
+
+.auth-footnote {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 767px) {
+    .auth-card {
+        padding: 2rem;
+    }
+}
+
+/* Dashboard */
+.dashboard-container {
+    padding: 2rem 0 4rem;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.dashboard-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+    color: var(--color-accent-red-light);
+}
+
+.dashboard-title {
+    font-size: 2.2rem;
+    margin: 0.2rem 0;
+}
+
+.dashboard-subtitle {
+    color: var(--color-text-muted);
+    max-width: 540px;
+}
+
+.dashboard-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.btn-outline {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--color-text-light);
+    padding: 0.45rem 1.25rem;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-outline:hover {
+    border-color: var(--color-accent-red);
+    color: var(--color-accent-red-light);
+}
+
+.dashboard-stats-grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+.stat-card {
+    background: rgba(10, 10, 10, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.stat-label {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    margin-bottom: 0.4rem;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.dashboard-grid.two-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.dashboard-card {
+    background: rgba(10, 10, 10, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 1.75rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-heading h2 {
+    margin: 0;
+}
+
+.section-subtitle {
+    color: var(--color-text-muted);
+    margin: 0.2rem 0 0;
+}
+
+.dashboard-map {
+    height: 360px;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.form-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 0.65rem 0.75rem;
+    color: var(--color-text-light);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--color-accent-red);
+    box-shadow: 0 0 15px rgba(139, 0, 0, 0.4);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dashboard-table th,
+.dashboard-table td {
+    padding: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dashboard-table th {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: var(--color-text-muted);
+}
+
+.badge.bg-outline {
+    border: 1px solid var(--color-accent-red-light);
+    color: var(--color-accent-red-light);
+    background: transparent;
+    padding: 0.1rem 0.5rem;
+    border-radius: 1rem;
+    margin-left: 0.5rem;
+    font-size: 0.7rem;
+}
+
+.gallery-mini-grid {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+}
+
+.gallery-mini-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.gallery-mini-card img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+}
+
+.gallery-mini-meta {
+    padding: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.link-danger {
+    background: none;
+    border: none;
+    color: #ff6b6b;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.role-form select {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 0.35rem 0.5rem;
+    color: var(--color-text-light);
+}
+
+@media (max-width: 992px) {
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
 .btn-decorative {
     font-family: var(--font-secondary);
     font-size: 1.2rem;
@@ -399,6 +780,9 @@ body::before {
     flex-grow: 1;
     overflow-y: auto;
     padding-right: 0.5rem;
+    max-height: 260px;
+    word-break: break-word;
+    white-space: pre-wrap;
 }
 
 .episode-card-content {
@@ -429,15 +813,13 @@ body::before {
 }
 
 .episode-card .episode-image {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
+    width: 100%;
     height: 100%;
     border-radius: 8px;
     border: 2px solid var(--color-accent-red);
     box-shadow: 0 4px 15px rgba(139, 0, 0, 0.5);
     transition: transform 0.3s ease;
-    object-fit: contain;
+    object-fit: cover;
     display: block;
     margin: 0 auto;
     text-align: center;
@@ -455,6 +837,9 @@ body::before {
     flex-shrink: 0;
     padding: 0.6rem 1.5rem;
     font-size: 1rem;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
 }
 
 /* Popup del Mapa */

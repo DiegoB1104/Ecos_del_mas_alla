@@ -3,6 +3,21 @@
 @section('title', 'Home - Colombia: Ecos del Más Allá')
 
 @section('content')
+@php
+    $initialChapter = $featuredChapter ?? null;
+    $chaptersPayload = $chapters->map(function ($chapter) {
+        return [
+            'title' => $chapter->title,
+            'summary' => $chapter->summary,
+            'video_url' => $chapter->video_url,
+            'image' => $chapter->cover_image_url,
+            'lat' => $chapter->latitude,
+            'lng' => $chapter->longitude,
+            'department' => $chapter->department,
+            'location_name' => $chapter->location_name,
+        ];
+    });
+@endphp
 <div class="container">
     <!-- Sección Mapa e Información del Capítulo -->
     <div class="map-episode-section fade-in">
@@ -24,21 +39,28 @@
             <!-- Columna de Información del Capítulo -->
             <div class="col-lg-6">
                 <div class="episode-card" id="episodeCard">
-                    <h3 class="episode-title">SUCRE – TESORO PARANORMAL</h3>
+                    <h3 class="episode-title" id="episodeTitle">
+                        {{ $initialChapter?->title ?? 'Aún no hay capítulos registrados' }}
+                    </h3>
                     <div class="episode-card-body">
                         <div class="episode-card-content">
-                            <p class="episode-description">
-                                Adéntrate en los misterios ocultos del departamento de Sucre, donde las leyendas y los fenómenos 
-                                paranormales se entrelazan con la historia. En este episodio exploramos lugares embrujados, 
-                                testimonios escalofriantes y encuentros con lo desconocido que han marcado a esta región de Colombia.
+                            <p class="episode-description" id="episodeDescription">
+                                {{ $initialChapter?->summary ?? 'Cuando registres tus primeros capítulos desde el panel administrativo, podrás ver la información aquí.' }}
                             </p>
-                            <a href="https://www.youtube.com" target="_blank" class="btn-paranormal episode-youtube-btn">
-                                Ver Capítulo en YouTube
+                            <div id="episodeMeta" class="episode-meta">
+                                @if($initialChapter)
+                                    <p class="episode-location">
+                                        {{ $initialChapter->department }} {{ $initialChapter->location_name ? '— '.$initialChapter->location_name : '' }}
+                                    </p>
+                                @endif
+                            </div>
+                            <a href="{{ $initialChapter?->video_url ?? '#' }}" target="_blank" class="btn-paranormal episode-youtube-btn" id="episodeLink" @if(!$initialChapter?->video_url) style="pointer-events: none; opacity: .5;" @endif>
+                                Ver Capítulo
                             </a>
                         </div>
                         <div class="episode-card-image-section">
                             <div class="episode-image-wrapper">
-                                <img src="{{ asset('images/LOGO SUCRE.png') }}" alt="Sucre" class="episode-image">
+                                <img id="episodeImage" src="{{ $initialChapter?->cover_image_url ?? asset('images/LOGO SUCRE.png') }}" alt="Capítulo reciente" class="episode-image">
                             </div>
                         </div>
                     </div>
@@ -78,42 +100,84 @@
 <script>
     // Inicializar el mapa
     document.addEventListener('DOMContentLoaded', function() {
-        // Coordenadas de Sucre, Colombia (aproximadas)
-        const sucreLat = 8.8143;
-        const sucreLng = -74.7239;
-        
-        // Crear el mapa centrado en Colombia
-        const map = L.map('map').setView([4.5709, -74.2973], 6);
-        
-        // Agregar capa de OpenStreetMap con estilo oscuro
+        const chapters = @json($chaptersPayload);
+
+        const mapCenter = chapters.length
+            ? [chapters[0].lat, chapters[0].lng]
+            : [4.5709, -74.2973];
+
+        const map = L.map('map').setView(mapCenter, chapters.length ? 6 : 5);
+
         L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+            attribution: '&copy; OpenStreetMap & CARTO',
             subdomains: 'abcd',
             maxZoom: 19
         }).addTo(map);
-        
-        // Crear icono personalizado rojo
+
         const redIcon = L.divIcon({
             className: 'custom-marker',
             html: '<div style="background-color: #8b0000; width: 20px; height: 20px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 10px rgba(139, 0, 0, 0.8); animation: pulse 2s infinite;"></div>',
             iconSize: [20, 20],
             iconAnchor: [10, 10]
         });
-        
-        // Agregar marcador en Sucre
-        const marker = L.marker([sucreLat, sucreLng], { icon: redIcon }).addTo(map);
-        
-        // Función para actualizar la línea conectiva
-        function updateConnectionLine() {
+
+        const updateCard = (chapter) => {
+            const titleEl = document.getElementById('episodeTitle');
+            const descriptionEl = document.getElementById('episodeDescription');
+            const metaEl = document.getElementById('episodeMeta');
+            const link = document.getElementById('episodeLink');
+            const imageEl = document.getElementById('episodeImage');
+
+            titleEl.textContent = chapter.title;
+            descriptionEl.textContent = chapter.summary?.trim() || 'Explora pronto este capítulo.';
+
+            const locationParts = [chapter.department, chapter.location_name].filter(Boolean);
+            if (locationParts.length) {
+                metaEl.innerHTML = `<p class="episode-location">${locationParts.join(' — ')}</p>`;
+            } else {
+                metaEl.innerHTML = '';
+            }
+
+            if (chapter.video_url) {
+                link.href = chapter.video_url;
+                link.style.pointerEvents = 'auto';
+                link.style.opacity = 1;
+            } else {
+                link.href = '#';
+                link.style.pointerEvents = 'none';
+                link.style.opacity = 0.5;
+            }
+
+            if (chapter.image) {
+                imageEl.src = chapter.image;
+            } else {
+                imageEl.src = '{{ asset('images/LOGO SUCRE.png') }}';
+            }
+        };
+
+        chapters.forEach((chapter) => {
+            const marker = L.marker([chapter.lat, chapter.lng], { icon: redIcon }).addTo(map);
+            marker.on('click', () => {
+                updateCard(chapter);
+                setTimeout(() => updateConnectionLine(L.latLng(chapter.lat, chapter.lng)), 100);
+            });
+        });
+
+        function updateConnectionLine(targetLatLng) {
             const mapContainer = document.getElementById('mapContainer');
             const episodeCard = document.getElementById('episodeCard');
             const connectionLine = document.getElementById('connectionLine');
             const sectionContainer = mapContainer.closest('.map-episode-section .row');
             
             if (!mapContainer || !episodeCard || !connectionLine || !sectionContainer) return;
-            
-            // Obtener posición del marcador en píxeles dentro del mapa
-            const markerPoint = map.latLngToContainerPoint([sucreLat, sucreLng]);
+
+            let latLng = targetLatLng;
+            if (!latLng && chapters.length) {
+                latLng = L.latLng(chapters[0].lat, chapters[0].lng);
+            }
+            if (!latLng) return;
+
+            const markerPoint = map.latLngToContainerPoint(latLng);
             
             // Obtener posiciones de los elementos
             const mapRect = mapContainer.getBoundingClientRect();
@@ -156,9 +220,9 @@
         setTimeout(updateConnectionLine, 500);
         
         // Actualizar línea cuando se hace clic en el marcador
-        marker.on('click', function() {
-            setTimeout(updateConnectionLine, 100);
-        });
+        if (chapters.length) {
+            setTimeout(() => updateConnectionLine(L.latLng(chapters[0].lat, chapters[0].lng)), 500);
+        }
     });
     
     // Agregar estilo para el marcador pulsante
